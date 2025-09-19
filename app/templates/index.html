@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/styles.css') }}">
+<audio id="audio-chamada" autoplay></audio>
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jssip@3/dist/jssip.min.js"></script>
+<script src="{{ url_for('static', filename='js/etc.js') }}"></script>
+<script src="{{ url_for('static', filename='js/sip.js') }}"></script>
+
+
+
+<!-- Modal -->
+<div id="modal-atendimento" style="display: none; position: fixed; top: 0px; left: 0px; width: 100vw; height: 100vh; z-index: 9999; background: #FFFFFF; justify-content: center; align-items: center;">
+    <div style="background:#fff;border-radius:12px;display:flex;flex-direction:column;width:120vw;max-width:2000px;height:95vh;min-height:700px;box-shadow:0 4px 32px rgba(0,0,0,0.2);overflow:hidden;position:relative;">
+        <div style="display:flex;flex-direction:row;flex:1 1 auto;">
+            <!-- Câmera -->
+            <div id="modal-camera" style="flex:1;display:flex;align-items:center;justify-content:center;background:#111111;">
+                <div style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;">
+                    <img id="modal-camera-img" src="/video_feed?rtsp_url=rtsp%3A%2F%2Fadmin%3Aabc123456%40192.168.90.40%3A554%2Fstreaming%2Fchannels%2F2"
+                         alt="Câmera IP"
+                         style="width:100%;height:100%;object-fit:contain;display:block;margin:auto;">
+                </div>
+            </div>
+            <!-- Acesso Remoto -->
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f5f5f5;padding:0;margin:0;">
+                <div id="iframe-container" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:0;margin:0;">
+                    <!-- O iframe será inserido via JS -->
+                </div>
+            </div>
+        </div>
+        <!-- Campos e botões do formulário abaixo do conteúdo principal do modal -->
+        <div style="width:100%;background:#111111;padding:24px 32px 18px 32px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;z-index:10000000;position:relative;">
+            <div class="linha-inputs" style="display:flex;width:100%;gap:5px;margin-bottom:10px;align-items:center;">
+                <input type="text" id="input-loja-modal" class="input-cinza" placeholder="Loja">
+                <input type="text" id="input-pos-modal" class="input-cinza" placeholder="Pos.ID">
+                <input type="text" id="input-operador-modal" class="input-cinza" placeholder="Operador">
+                <select class="input-cinza" id="input-operacao-modal">
+                    <option value="">Operação</option>
+                    <option value="cancelar-cupom">Cancelar Cupom</option>
+                    <option value="cancelar-item">Cancelar Item</option>
+                    <option value="pesquisa-produto">Pesquisa Produto</option>
+                    <option value="digitar-codigo">Digitar Código</option>
+                    <option value="desconto-item">Desconto Item</option>
+                </select>
+                <!-- Botões imediatamente ao lado do select, com gap de 5px e movidos 10px para a direita -->
+                <button type="button" onclick="fecharModalAtendimento()" class="botao-modal" style="width:120px;height:38px;background:#9b9b9b;color:#fff;border:none;font-size:1em;cursor:pointer;font-weight:bold;position:relative;margin-left:20px;margin-bottom:20px;">
+                    Fechar
+                </button>
+                <button type="button" id="btn-salvar-modal" class="botao-salvar-modal" style="width:120px;height:38px;background:#9b9b9b;color:#fff;border:none;font-size:1em;cursor:pointer;font-weight:bold;position:relative;margin-bottom:20px;">
+                    Salvar
+                </button>
+            </div>
+            <div class="descricao-container" style="width:100%;margin-top:10px;">
+                <textarea id="descricao-modal" class="input-descricao" placeholder="Digite a descrição..." style="min-height:50px;max-height:70px;"></textarea>
+            </div>
+            
+                
+            </div>
+        </div>
+        <!-- Botão fechar -->
+        
+    </div>
+</div>
+
+<div class="lista-container">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Cód. Loja</th>
+                <th>Cód. POS</th>
+                <th>Nome Operador</th>
+                <th>Data/Hora</th>
+                <th>Atender</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- As linhas serão preenchidas pelo backend ou via JS -->
+        </tbody>
+    </table>
+</div>
+{% endblock %}

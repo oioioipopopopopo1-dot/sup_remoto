@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Sup_Remoto{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css?family=Roboto:400,500,700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/eye.png') }}">
+    <style>
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            margin: 0;
+            padding: 0; /* Removido o padding aqui */
+            background-color: #FAFAFA;
+        }
+        .header-api {
+            width: 100%;
+            height: 60px;
+            background: #2D323E;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            padding-left: 16px;
+            font-size: 1.3em;
+            font-weight: 500;
+            letter-spacing: 1px;
+            box-sizing: border-box;
+        }
+        .main-content {
+            margin-top: 0;
+            
+        }
+        .botao-direita1 {
+            position: static;
+            width: 60px;
+            height: 45px;
+            background: #2D323E;
+            color: #fff;
+            font-size: 0.5em;
+            border-radius: 6px;
+            border: none;
+            padding: 0 9px;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .botao-direita1:hover {
+            background: #7E7D8C;
+        }
+        .page-transition {
+            animation: mask-slide 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        @keyframes mask-slide {
+            0% {
+                -webkit-mask: linear-gradient(90deg, #000 25%, #000000e6 50%, #00000000) 150% 0 / 400% no-repeat;
+                mask: linear-gradient(90deg, #000 25%, #000000e6 50%, #00000000) 150% 0 / 400% no-repeat;
+                opacity: 0.2;
+            }
+            80% {
+                opacity: 1;
+            }
+            100% {
+                -webkit-mask: linear-gradient(90deg, #000 25%, #000000e6 50%, #00000000) 0 / 400% no-repeat;
+                mask: linear-gradient(90deg, #000 25%, #000000e6 50%, #00000000) 0 / 400% no-repeat;
+                opacity: 0;
+            }
+        }
+        #transition-overlay.active {
+  animation: mask-slide 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  pointer-events:all;
+  opacity:1;
+}
+    </style>
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <div id="transition-overlay" style="
+  position:fixed;
+  top:0;left:0;width:100vw;height:100vh;
+  background:#fffefe;
+  pointer-events:none;
+  opacity:0;
+  z-index:99999;
+"></div>
+    {% block header %}
+<header style="z-index:20;position:relative;">
+    <div class="header-api">
+        <a href="{{ url_for('api.index') }}" style="text-decoration:none;">
+            <button style="background:#2D323E;color:#fff;border:none;font-size:1em;font-weight:500;letter-spacing:1px;cursor:pointer;height:40px;border-radius:6px;">
+                Sup_Remoto - ST&M
+            </button>
+        </a>
+        <a href="{{ url_for('api.registro_maquina') }}" style="margin-left:12px; text-decoration:none;">
+            <button class="botao-direita1">
+                Registrar Máquina
+            </button>
+        </a>
+        <a href="{{ url_for('api.registro_ramal_form') }}" style="margin-left:12px; text-decoration:none;">
+            <button class="botao-direita1">
+                Registrar Ramal
+            </button>
+        </a>
+        <a href="{{ url_for('api.registro') }}" style="margin-left:12px; margin-right:18px; text-decoration:none;">
+            <button class="botao-direita1">
+                Registrar Usuário
+            </button>
+        </a>
+    </div>
+</header>
+{% endblock %}
+    <div class="main-content">
+        {% block content %}{% endblock %}
+    </div>
+    <script>
+  document.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', function(e) {
+      if (this.hostname === window.location.hostname && !this.hasAttribute('target')) {
+        e.preventDefault();
+        const overlay = document.getElementById('transition-overlay');
+        overlay.classList.add('active');
+        // Esconde o conteúdo da página durante a animação para evitar o flash
+        document.querySelector('.main-content').style.visibility = 'hidden';
+        setTimeout(() => {
+          window.location = this.href;
+        }, 800); // tempo igual ao da animação
+      }
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+{% block header %}{% endblock %}
+{% block content %}
+<!-- Seu formulário e scripts aqui -->
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <!-- Fonte Roboto -->
+    <link href="https://fonts.googleapis.com/css?family=Roboto:400,500,700&display=swap" rel="stylesheet">
+    <!-- Particles.js -->
+    <script src="https://cdn.jsdelivr.net/gh/VincentGarreau/particles.js/particles.min.js"></script>
+    <style>
+        body, html {
+            height: 100vh;
+            margin: 0;
+            padding: 0;
+            font-family: 'Roboto', Arial, sans-serif;
+            background: rgb(245, 250, 255);
+        }
+        .input-cinza { background: #fbfbfb; border: 2px solid #eee; }
+        .botao-direita { background: #2D323E; color: #fff; border: none; border-radius: 6px; font-size: 1em; }
+    </style>
+</head>
+<body>
+<!-- Particles.js background -->
+<div id="particles-js" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:0;"></div>
+<div style="
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    max-width: 400px;
+    background: rgb(255, 255, 255);
+    padding: 32px 28px 24px 28px;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    transform: translateY(-50%);
+    margin: 0 auto;
+">
+    <h2 style="color:#2D323E;text-align:center;margin-bottom:24px;font-weight:500;">Login</h2>
+    <form id="login-form" autocomplete="off">
+        <div style="margin-bottom:18px;">
+            <label for="usuario" style="display:block;color:#222;font-size:1em;margin-bottom:6px;">Usuário</label>
+            <input type="text" id="usuario" name="usuario" class="input-cinza" style="width:95%;height:38px;padding:0 10px;border:2px solid #fbfbfb;border-radius:6px;font-size:1em;" required>
+        </div>
+        <div style="margin-bottom:18px;">
+            <label for="senha" style="display:block;color:#222;font-size:1em;margin-bottom:6px;">Senha</label>
+            <input type="password" id="senha" name="senha" class="input-cinza" style="width:95%;height:38px;padding:0 10px;border:2px solid #fbfbfb;border-radius:6px;font-size:1em;" required>
+        </div>
+        <button type="submit" class="botao-direita" style="width:100%;height:44px;position:static;">Entrar</button>
+    </form>
+    <div id="login-msg" style="margin-top:18px;text-align:center;font-size:1em;"></div>
+</div>
+<script>
+particlesJS('particles-js', {
+  "particles": {
+    "number": {
+      "value": 80,
+      "density": {
+        "enable": true,
+        "value_area": 800
+      }
+    },
+    "color": {
+      "value": "#000000"
+    },
+    "shape": {
+      "type": "circle",
+      "stroke": {
+        "width": 0,
+        "color": "#000000"
+      },
+      "polygon": {
+        "nb_sides": 5
+      }
+    },
+    "opacity": {
+      "value": 0.5,
+      "random": false,
+      "anim": {
+        "enable": false,
+        "speed": 1,
+        "opacity_min": 0.1,
+        "sync": false
+      }
+    },
+    "size": {
+      "value": 3,
+      "random": true,
+      "anim": {
+        "enable": false,
+        "speed": 40,
+        "size_min": 0.1,
+        "sync": false
+      }
+    },
+    "line_linked": {
+      "enable": true,
+      "distance": 150,
+      "color": "#17164C",
+      "opacity": 0.4,
+      "width": 1
+    },
+    "move": {
+      "enable": true,
+      "speed": 6,
+      "direction": "none",
+      "random": false,
+      "straight": false,
+      "out_mode": "out",
+      "bounce": false,
+      "attract": {
+        "enable": false,
+        "rotateX": 600,
+        "rotateY": 1200
+      }
+    }
+  },
+  "interactivity": {
+    "detect_on": "canvas",
+    "events": {
+      "onhover": {
+        "enable": true,
+        "mode": "grab"
+      },
+      "onclick": {
+        "enable": false,
+        "mode": "push"
+      },
+      "resize": true
+    },
+    "modes": {
+      "grab": {
+        "distance": 400,
+        "line_linked": {
+          "opacity": 1
+        }
+      },
+      "bubble": {
+        "distance": 400,
+        "size": 40,
+        "duration": 2,
+        "opacity": 8,
+        "speed": 3
+      },
+      "repulse": {
+        "distance": 200,
+        "duration": 0.4
+      },
+      "push": {
+        "particles_nb": 4
+      },
+      "remove": {
+        "particles_nb": 2
+      }
+    }
+  },
+  "retina_detect": true
+});
+</script>
+<script>
+function showError(error) {
+    const msgDiv = document.getElementById('login-msg');
+    msgDiv.style.color = '#d32f2f';
+    msgDiv.textContent = error;
+}
+
+document.getElementById('login-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const usuario = document.getElementById('usuario').value;
+    const senha = document.getElementById('senha').value;
+    fetch('/login', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ usuario, senha })
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error('Network response was not ok ' + response.statusText);
+        }
+        return response.json();
+    })
+    .then(data => {
+        const msgDiv = document.getElementById('login-msg');
+        if(data.success){
+            msgDiv.style.color = "#4caf50";
+            msgDiv.textContent = "Login realizado!";
+            // Dispara a animação do overlay antes de redirecionar
+            const overlay = document.getElementById('transition-overlay');
+            if (overlay) {
+                overlay.classList.add('active');
+                setTimeout(() => { window.location.href = "/"; }, 700); // tempo igual ao da animação
+            } else {
+                window.location.href = "/";
+            }
+        } else {
+            showError(data.error || "Usuário ou senha inválidos.");
+        }
+    })
+    .catch(error => {
+        console.error('There was a problem with the fetch operation:', error);
+        showError("Erro ao conectar ao banco.");
+    });
+});
+</script>
+</body>
+</html>
+{% endblock %}

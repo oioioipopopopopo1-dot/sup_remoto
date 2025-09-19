@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+{% block content %}
+<div id="particles-js" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:0;"></div>
+<div style="max-width:400px;
+    margin:40px auto;
+    background:#fff;
+    padding:32px 28px 24px 28px;
+    border-radius:12px;
+    box-shadow:0 2px 12px rgba(0,0,0,0.08);
+    z-index:10;
+    position:absolute;
+    top:50%;
+    left:0;
+    right:0;
+    transform:translateY(-50%);
+">
+    <h2 style="color:#2D323E;text-align:center;margin-bottom:24px;font-weight:500;">Registrar Usuário</h2>
+    <form id="register-form" autocomplete="off">
+        <div style="margin-bottom:18px;">
+            <label for="usuario" style="display:block;color:#222;font-size:1em;margin-bottom:6px;">Usuário</label>
+            <input type="text" id="usuario" name="usuario" class="input-cinza" style="width:95%;height:38px;padding:0 10px;border:2px solid #fbfbfb;border-radius:6px;font-size:1em;" required>
+        </div>
+        <div style="margin-bottom:18px;">
+            <label for="senha" style="display:block;color:#222;font-size:1em;margin-bottom:6px;">Senha</label>
+            <input type="password" id="senha" name="senha" class="input-cinza" style="width:95%;height:38px;padding:0 10px;border:2px solid #fbfbfb;border-radius:6px;font-size:1em;" required>
+        </div>
+        <button type="submit" class="botao-direita" style="width:100%;height:44px;position:static;background:#2D323E;color: #fbfbfb;">Registrar</button>
+    </form>
+    <div id="register-msg" style="margin-top:18px;text-align:center;font-size:1em;"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/gh/VincentGarreau/particles.js/particles.min.js"></script>
+<script>
+particlesJS('particles-js', {
+  "particles": {
+    "number": {
+      "value": 80,
+      "density": {
+        "enable": true,
+        "value_area": 800
+      }
+    },
+    "color": {
+      "value": "#000000"
+    },
+    "shape": {
+      "type": "circle",
+      "stroke": {
+        "width": 0,
+        "color": "#000000"
+      },
+      "polygon": {
+        "nb_sides": 5
+      }
+    },
+    "opacity": {
+      "value": 0.5,
+      "random": false,
+      "anim": {
+        "enable": false,
+        "speed": 1,
+        "opacity_min": 0.1,
+        "sync": false
+      }
+    },
+    "size": {
+      "value": 3,
+      "random": true,
+      "anim": {
+        "enable": false,
+        "speed": 40,
+        "size_min": 0.1,
+        "sync": false
+      }
+    },
+    "line_linked": {
+      "enable": true,
+      "distance": 150,
+      "color": "#17164C",
+      "opacity": 0.4,
+      "width": 1
+    },
+    "move": {
+      "enable": true,
+      "speed": 6,
+      "direction": "none",
+      "random": false,
+      "straight": false,
+      "out_mode": "out",
+      "bounce": false,
+      "attract": {
+        "enable": false,
+        "rotateX": 600,
+        "rotateY": 1200
+      }
+    }
+  },
+  "interactivity": {
+    "detect_on": "canvas",
+    "events": {
+      "onhover": {
+        "enable": true,
+        "mode": "grab"
+      },
+      "onclick": {
+        "enable": false,
+        "mode": "push"
+      },
+      "resize": true
+    },
+    "modes": {
+      "grab": {
+        "distance": 400,
+        "line_linked": {
+          "opacity": 1
+        }
+      },
+      "bubble": {
+        "distance": 400,
+        "size": 40,
+        "duration": 2,
+        "opacity": 8,
+        "speed": 3
+      },
+      "repulse": {
+        "distance": 200,
+        "duration": 0.4
+      },
+      "push": {
+        "particles_nb": 4
+      },
+      "remove": {
+        "particles_nb": 2
+      }
+    }
+  },
+  "retina_detect": true
+});
+</script>
+<script>
+document.getElementById('register-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const usuario = document.getElementById('usuario').value;
+    const senha = document.getElementById('senha').value;
+    fetch('/registrar_usuario', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ usuario, senha })
+    })
+    .then(r => r.json())
+    .then(data => {
+        const msg = document.getElementById('register-msg');
+        if(data.success){
+            msg.style.color = "#4caf50";
+            msg.textContent = "Usuário registrado com sucesso!";
+            document.getElementById('register-form').reset();
+        } else {
+            msg.style.color = "#d32f2f";
+            msg.textContent = data.error || "Erro ao registrar usuário.";
+        }
+    });
+});
+</script>
+{% endblock %}

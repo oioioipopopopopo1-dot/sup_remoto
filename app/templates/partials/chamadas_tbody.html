@@ -1,0 +1,19 @@
+{% for row in chamadas %}
+<tr data-id="{{ row.id }}" class="{{ 'chamada-atendida' if row.status == 1 else '' }}">
+    <td>{{ row.id }}</td>
+    <td>{{ row.cod_loja or '-' }}</td>
+    <td>{{ row.cod_pos or '-' }}</td>
+    <td>{{ row.nome_operador or '-' }}</td>
+    <td>{{ row.data_hora or '-' }}</td>
+    <td>
+        <button class="telefone-botao-linha"
+            data-id="{{ row.id }}"
+            data-cod-loja="{{ row.cod_loja }}"
+            data-cod-pos="{{ row.cod_pos }}"
+            data-ramal="{{ row.ramal }}"
+            style="background:transparent;border:none;cursor:pointer;padding:0;">
+            <img src="/static/img/telephone.jpg" alt="Telefone" style="width:15px;height:13px;">
+        </button>
+    </td>
+</tr>
+{% endfor %}
